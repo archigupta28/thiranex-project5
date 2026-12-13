@@ -1,0 +1,436 @@
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 1.125rem;
+  --text-sm: 1.3125rem;
+  --text-base: 1.5rem;
+  --text-lg: 1.6875rem;
+  --text-xl: 1.875rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 2.8125rem;
+  --text-4xl: 3.375rem;
+}
+
+/* Global styles + design tokens */
+
+:root {
+  --pos-bg: #f2f3f7;
+  --pos-surface: #ffffff;
+  --pos-surface-2: #f9faff;
+  --pos-sidebar: #ffffff;
+  --pos-header: #ffffff;
+  --pos-border: #D7DCE5;
+  --pos-text: #141d46;
+  --pos-muted: #8A98AC;
+  --pos-primary: #506fe4;
+  --pos-primary-hover: #3a5de1;
+  --pos-primary-soft: rgba(80, 111, 228, 0.1);
+
+  --theme-primary-color: #506fe4;
+  --theme-primary-hover: #3a5de1;
+  --theme-card-bg: #ffffff;
+  --theme-text-primary: #141d46;
+  --theme-text-secondary: #8A98AC;
+  --theme-text-muted: #8A98AC;
+  --theme-border-color: #D7DCE5;
+  --posnic-header-height: 98px;
+
+  --posnic-success: #43d187;
+  --posnic-danger: #f9616d;
+  --posnic-warning: #f7bb4d;
+  --posnic-info: #3d9bfb;
+  --posnic-dark: #141d46;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--pos-bg);
+  color: var(--theme-text-muted);
+  font-family: "Mukta Vaani", sans-serif;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  color: var(--theme-text-primary, #141d46);
+}
+
+label {
+  color: var(--theme-text-secondary, #8A98AC);
+}
+
+.table td {
+  color: var(--theme-text-primary, #141d46);
+}
+
+/* Posnic Typography & Utility Classes (+50% scaled) */
+.font-13 { font-size: 19.5px; font-weight: 500; }
+.font-14 { font-size: 21px; }
+.font-16 { font-size: 24px; }
+.font_24 { font-size: 36px; }
+.font-dark { font-weight: 700; color: var(--theme-primary-color, #506fe4); }
+.font-black { font-weight: 700; color: #000000; }
+
+.header_blue {
+  background-color: var(--theme-primary-color, #506fe4);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Posnic Buttons (+50% font, +35-40% size) */
+.btn {
+  border-radius: 3px;
+  font-size: 22.5px;
+  padding: 9px 25px;
+  box-shadow: none;
+  transition: all 0.15s ease;
+}
+.btn-sm {
+  padding: 6px 24px;
+}
+.button_pading {
+  padding: 3px 12px;
+}
+.btn-rounded {
+  border-radius: 26px;
+}
+.btn-round {
+  width: 54px;
+  height: 54px;
+  padding: 8px 14px;
+  border-radius: 50%;
+}
+.btn-primary-rgba {
+  border: none;
+  background-color: rgba(80, 111, 228, 0.1);
+  color: var(--theme-primary-color, #506fe4);
+}
+.btn-primary-rgba:hover,
+.btn-primary-rgba:focus {
+  background-color: var(--theme-primary-color, #506fe4);
+  color: #ffffff;
+}
+.btn-success-rgba {
+  border: none;
+  background-color: rgba(67, 209, 135, 0.1);
+  color: #43d187;
+}
+.btn-success-rgba:hover,
+.btn-success-rgba:focus {
+  background-color: #43d187;
+  color: #ffffff;
+}
+.btn-danger-rgba {
+  border: none;
+  background-color: rgba(249, 97, 109, 0.1);
+  color: #f9616d;
+}
+.btn-danger-rgba:hover,
+.btn-danger-rgba:focus {
+  background-color: #f9616d;
+  color: #ffffff;
+}
+.btn-payment-mode {
+  height: 48px;
+  line-height: 30px;
+  font-size: 18px;
+  font-weight: 300;
+  border-radius: 3px;
+  border: 1px solid #D7DCE5;
+  background-color: #ffffff;
+  color: #000000;
+  padding: 0 16px;
+  transition: all 0.15s ease;
+}
+.btn-payment-mode:hover,
+.btn-payment-mode:focus,
+.btn-payment-mode.active {
+  background-color: rgba(80, 111, 228, 0.1);
+  border-color: var(--theme-primary-color, #506fe4);
+  color: var(--theme-primary-color, #506fe4);
+}
+
+/* Posnic Cards & Drawers */
+.posnic-card {
+  background-color: var(--theme-card-bg, #ffffff);
+  border: none;
+  border-radius: 3px;
+}
+.posnic-card-header {
+  padding: 15px;
+}
+.posnic-card-title {
+  font-size: 24px;
+}
+
+.infobar-settings-sidebar {
+  width: min(420px, 100vw);
+  transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Posnic POS Tile Grid */
+.wsk-cp {
+  width: 100%;
+  cursor: pointer;
+}
+@media (min-width: 576px) {
+  .wsk-cp {
+    width: 25%;
+  }
+}
+.wsk-cp-product {
+  background-color: var(--theme-card-bg, #ffffff);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.wsk-cp-product .img-responsive {
+  height: 150px;
+  width: 100%;
+  object-fit: cover;
+}
+.wsk-cp-product .title-product h3 {
+  font-size: 30px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wsk-cp-product .description-prod {
+  height: 50px;
+  background-color: #f9faff;
+}
+.wsk-cp-product .price {
+  font-size: 27px;
+  font-weight: 700;
+}
+
+/* Footer */
+.posnic-app-footer {
+  font-size: 18px;
+  color: var(--theme-text-muted, #8A98AC);
+  padding: 12px 30px 20px;
+}
+
+/* Print Rules */
+@media print {
+  .topbar,
+  .leftbar,
+  .posnic-app-footer,
+  .no-print {
+    display: none !important;
+  }
+  #receipt_wrapper {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Theme-aware surface & text overrides for dark & custom Posnic themes */
+[data-theme-mode="dark"] .bg-white {
+  background-color: var(--pos-surface) !important;
+}
+[data-theme-mode="dark"] .bg-gray-50,
+[data-theme-mode="dark"] .bg-slate-50 {
+  background-color: var(--pos-surface-2) !important;
+}
+[data-theme-mode="dark"] .bg-gray-100,
+[data-theme-mode="dark"] .bg-slate-100 {
+  background-color: var(--pos-bg) !important;
+}
+[data-theme-mode="dark"] .text-gray-900,
+[data-theme-mode="dark"] .text-slate-900,
+[data-theme-mode="dark"] .text-gray-800 {
+  color: var(--pos-text) !important;
+}
+[data-theme-mode="dark"] .text-gray-700,
+[data-theme-mode="dark"] .text-gray-600 {
+  color: var(--pos-text) !important;
+  opacity: 0.85;
+}
+[data-theme-mode="dark"] .text-gray-500,
+[data-theme-mode="dark"] .text-gray-400 {
+  color: var(--pos-muted) !important;
+}
+[data-theme-mode="dark"] .border-gray-200,
+[data-theme-mode="dark"] .border-gray-100,
+[data-theme-mode="dark"] .border-slate-200 {
+  border-color: var(--pos-border) !important;
+}
+[data-theme-mode="dark"] input,
+[data-theme-mode="dark"] select,
+[data-theme-mode="dark"] textarea {
+  background-color: var(--pos-surface-2);
+  color: var(--pos-text);
+  border-color: var(--pos-border);
+}
+[data-theme-mode="dark"] .hover\:bg-gray-50:hover,
+[data-theme-mode="dark"] .hover\:bg-gray-100:hover {
+  background-color: var(--pos-surface-2) !important;
+}
+
+@keyframes threadMove {
+
+    0% {
+        transform: translateX(-120px);
+    }
+
+    100% {
+        transform: translateX(380px);
+    }
+
+}
+
+.animate-thread {
+
+    animation: threadMove 1.8s linear infinite;
+
+}
+
+@keyframes toastIn {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateX(40px)
+      scale(.95);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateX(0)
+      scale(1);
+
+  }
+
+}
+
+@keyframes toastProgress {
+
+  from {
+
+    width: 100%;
+
+  }
+
+  to {
+
+    width: 0%;
+
+  }
+
+}
+
+@keyframes toastStack {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(-10px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+
+  }
+
+}
+
+@keyframes modalPop{
+
+from{
+
+opacity:0;
+transform:translateY(22px) scale(.96);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0) scale(1);
+
+}
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(14px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes modalClose {
+
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(.96);
+  }
+
+}
+
+@keyframes fadeOut {
+
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+
+}
